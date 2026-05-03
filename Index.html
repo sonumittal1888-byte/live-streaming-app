@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Stream</title>
+    <style>
+        body { background: #000; color: #fff; text-align: center; font-family: sans-serif; }
+        video { width: 90%; border-radius: 10px; margin-top: 20px; background: #222; }
+        .live-btn { background: red; color: white; border: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>My Live App</h1>
+    <video id="video" autoplay playsinline muted></video>
+    <br>
+    <button class="live-btn" onclick="startStream()">GO LIVE</button>
+
+    <script>
+        async function startStream() {
+            try {
+                const s = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
+                document.getElementById('video').srcObject = s;
+            } catch(e) { alert("Camera allow kijiye"); }
+        }
+    </script>
+</body>
+</html>
+
